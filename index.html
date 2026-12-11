@@ -146,6 +146,7 @@ body.lite .scr{background:var(--gl)}
 .bk{margin:calc(48px + env(safe-area-inset-top)) 14px 0;padding:6px 14px 6px 10px;border-radius:99px;font-weight:700;font-size:14px;color:var(--ac);align-self:flex-start;background:var(--gl2);border:1px solid var(--ed)}
 .scr h3{padding-top:8px}
 #sbar.in{color:var(--tx);text-shadow:none}
+.cd span.ic{display:grid;margin:0;font-size:inherit;color:#fff}.cd span.ic.br{color:var(--c)}
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ body.lite .scr{background:var(--gl)}
 
 <div id="phone">
   <div class="wp"></div>
-  <div id="sbar"><span id="st">--:--</span><span id="sw">Eemnes</span></div>
+  <div id="sbar"><span id="st">--:--</span><span id="sw">Netherlands</span></div>
   <div id="home-s">
     <div id="phero"><img src="profile.png" alt=""><div><b>FarlandsTech</b><span class="bio" id="pbio"></span></div></div>
     <div id="wdg" class="glass"><div><div id="wt">--:--</div><div id="wd"></div></div><div id="ww"><span class="wx" id="pwx">…</span><span id="wtp">Netherlands</span></div></div>
@@ -223,7 +224,6 @@ const CARRY=[
  ["Samsung Galaxy S21 FE","Secondary phone","#2a4fe0",[["Display","6.4\" Dynamic AMOLED 2X · 120 Hz"],["Chip","Snapdragon 888 / Exynos 2100"],["Cameras","12 MP main · 12 MP UW · 8 MP 3×"],["Battery","4,500 mAh · 25 W"]]],
  ["Galaxy Buds 3 Pro","Earbuds","#2a4fe0",[["Drivers","10.5 mm dynamic + 6.1 mm planar"],["Features","Adaptive ANC · Bluetooth 5.4 · IP57"],["Battery","Up to 26 h with ANC (with case)"]]],
  ["Lenovo ThinkPad T490","Computer","#e2231a",[["Display","14\" FHD IPS"],["Processor","Intel Core i5/i7 8th–10th gen"],["Storage","M.2 NVMe SSD"],["Launched","2019"]]]];
-const ORDERED=[["Huawei Mate 60 Pro","Future secondary","#cf0a2c",[["Display","6.82\" LTPO OLED · 120 Hz"],["Chip","Kirin 9000S"],["Cameras","50 MP main · 12 MP UW · 48 MP 5×"],["Battery","5,000 mAh · 88 W"]]]];
 // [brand, name, year, status, note]
 const MUS=[
  ["Samsung","Galaxy S24 Ultra",2024,"PAST MAIN","My main from June 26, kept for 11 months. I didn't really like it."],
@@ -246,7 +246,8 @@ const MUS=[
  ["vivo","X5Max+",2015,"KEPT","Still have it. It's very thin and comfy to hold."],
  ["Nothing","Nothing Phone (1)",2022,"PAST","I loved the Glyph lights, but that was the only good thing about that phone."],
  ["LG","LG Wing",2020,"KEPT","Very cool phone, but it feels like they only focused on the swivel mechanism."],
- ["LG","LG G5",2016,"BROKEN","Another LG banger, but the battery is the worst I ever experienced."]];
+ ["LG","LG G5",2016,"BROKEN","Another LG banger, but the battery is the worst I ever experienced."],
+ ["Huawei","Mate 60 Pro",2023,"PAST","HarmonyOS was amazing, and kinda the only good part of this phone"]];
 
 /* ---- app contents ---- */
 function stc(s){return s[0]==="★"?"s":/KEPT|LOVED/.test(s)?"g":/BROKEN/.test(s)?"a":""}
@@ -262,9 +263,9 @@ const APPS=[
   +'<div class="sec">Favorite videos</div>'
   +'<a class="cd" href="https://www.tiktok.com/@farlandstech/video/7697926987934993697" target="_blank" rel="noopener">'+ic('<path d="M8 5.500v13l11-6.500z"/>',"#ff2d6f")+'<div><b>Favorite video #1</b><span>TikTok · opens in a new tab</span></div><span>›</span></a>'
   +'<a class="cd" href="https://www.tiktok.com/@farlandstech/photo/7700173035898146081" target="_blank" rel="noopener">'+ic('<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.500"/>',"#ff2d6f")+'<div><b>Favorite post #2</b><span>TikTok · photo post</span></div><span>›</span></a>'},
- {id:"devices",n:"Devices",c:"#2fbf71",p:P.phone,w:[500,580],h:()=>'<h2 class="h">Daily carry</h2><p class="sub">Tap a device for specs.</p>'+specList(CARRY)+'<div class="sec">Ordered tech · on the way</div>'+specList(ORDERED)+'<p class="sub">Specs via GSMArena and manufacturer pages. Configs can vary by region.</p>'},
+ {id:"devices",n:"Devices",c:"#2fbf71",p:P.phone,w:[500,580],h:()=>'<h2 class="h">Daily carry</h2><p class="sub">Tap a device for specs.</p>'+specList(CARRY)+'<p class="sub">Specs via GSMArena and manufacturer pages. Configs can vary by region.</p>'},
  {id:"museum",n:"Phone Museum",c:"#f2a03d",p:P.museum,w:[560,620],h:()=>{let o='<h2 class="h">Phone Museum</h2><p class="sub">Every phone I\'ve owned, grouped by brand. '+MUS.length+' phones.</p>';
-  ["Samsung","Apple","OnePlus","OPPO","vivo","LG","Nothing"].forEach(b=>{const l=MUS.filter(p=>p[0]===b).sort((x,y)=>y[2]-x[2]);o+='<div class="sec">'+b+' · '+l.length+'</div><div class="cd" style="display:block;padding:6px 14px">'+l.map(p=>'<div class="ph"><div><b>'+esc(p[1])+'</b><em>'+p[2]+' · '+esc(p[4])+'</em></div><span class="st '+stc(p[3])+'">'+p[3]+'</span></div>').join("")+'</div>'});return o}},
+  ["Samsung","Apple","OnePlus","OPPO","vivo","Huawei","LG","Nothing"].forEach(b=>{const l=MUS.filter(p=>p[0]===b).sort((x,y)=>y[2]-x[2]);o+='<div class="sec">'+b+' · '+l.length+'</div><div class="cd" style="display:block;padding:6px 14px">'+l.map(p=>'<div class="ph"><div><b>'+esc(p[1])+'</b><em>'+p[2]+' · '+esc(p[4])+'</em></div><span class="st '+stc(p[3])+'">'+p[3]+'</span></div>').join("")+'</div>'});return o}},
  {id:"settings",n:"Settings",c:"#6b7385",p:P.gear,w:[420,430],d:1,h:()=>'<h2 class="h">Settings</h2><p class="sub">Make the site yours.</p>'
   +row("Dark mode","Easy on the eyes","dark")+row("Lite mode","No blur, lower opacity. Faster on older devices","lite")+row("Sound effects","Soft clicks and chimes","sfx")
   +'<div class="row"><span>Volume</span><input type="range" min="0" max="100" value="'+Math.round(S.vol*100)+'" data-vol></div>'}];
@@ -293,7 +294,7 @@ function tick(){
   $("#dt").textContent=tm;$("#dd").textContent=sd;$("#st").textContent=tm;$("#wt").textContent=tm;$("#wd").textContent=dt;
 }
 async function weather(){
-  try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=52.25&longitude=5.25&current=temperature_2m,weather_code&timezone=Europe%2FAmsterdam"),j=(await r.json()).current;
+  try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=52.0&longitude=5.5&current=temperature_2m,weather_code&timezone=Europe%2FAmsterdam"),j=(await r.json()).current;
     wxs=WX(j.weather_code);tmp=Math.round(j.temperature_2m)+"°C";
     $("#dwx").textContent=wxs;$("#dwx").title=tmp+" · Netherlands";$("#pwx").textContent=wxs;$("#wtp").textContent=tmp+" · Netherlands";
     $("#dd").textContent=$("#dd").textContent.split(" · ")[0]+" · "+tmp;$("#sw").textContent=tmp}catch(e){$("#dwx").textContent="🌡️"}
@@ -391,8 +392,8 @@ single:'<circle cx="9.3" cy="5.4" r="1.3"/>',singleC:'<circle cx="12" cy="5" r="
 circleTL:'<circle cx="10" cy="6.6" r="3"/><circle cx="10" cy="6.6" r="1.2"/>',
 pill3:'<rect x="7.6" y="3.6" width="8.8" height="3.8" rx="1.9"/><circle cx="9.9" cy="5.5" r=".7"/><circle cx="12" cy="5.5" r=".7"/><circle cx="14.1" cy="5.5" r=".7"/>',
 nothing:'<circle cx="9.3" cy="5.4" r="1.5"/><circle cx="12.2" cy="8.4" r="1.5"/><circle cx="12" cy="15.6" r="2.6" fill="none"/>'};
-const IMAP={"Galaxy S24 Ultra":"vert4","Galaxy S24":"vert3","Galaxy A55":"vert3","Galaxy S21 Ultra":"tl3","Galaxy S21+":"tl3","Galaxy A52s 5G":"vert4","Galaxy S10+":"pill3","iPhone 12 Pro":"sq3","iPhone 11 Pro":"sq3","iPhone 7 Plus":"dual","iPhone 7":"single","OnePlus 15":"tl3","OnePlus Open":"circleTL","Find X6":"circleTL","Nothing Phone (1)":"nothing","LG Wing":"vert3","LG G5":"dual"};
-const BC={Samsung:"#2a4fe0",Apple:"#8a919e",OnePlus:"#ff2b36",OPPO:"#08b36b",vivo:"#415fff",Nothing:"#8a8f99",LG:"#d1245a"};
+const IMAP={"Galaxy S24 Ultra":"vert4","Galaxy S24":"vert3","Galaxy A55":"vert3","Galaxy S21 Ultra":"tl3","Galaxy S21+":"tl3","Galaxy A52s 5G":"vert4","Galaxy S10+":"pill3","iPhone 12 Pro":"sq3","iPhone 11 Pro":"sq3","iPhone 7 Plus":"dual","iPhone 7":"single","OnePlus 15":"tl3","OnePlus Open":"circleTL","Find X6":"circleTL","Nothing Phone (1)":"nothing","Mate 60 Pro":"circleTL","LG Wing":"vert3","LG G5":"dual"};
+const BC={Samsung:"#2a4fe0",Apple:"#8a919e",OnePlus:"#ff2b36",OPPO:"#08b36b",vivo:"#415fff",Nothing:"#8a8f99",LG:"#d1245a",Huawei:"#cf0a2c"};
 let gid=0;
 function pho(n,b,br){const k=IMAP[n]||"singleC",id="pg"+gid++;
  return '<svg viewBox="5 1 14 22" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+BC[b]+'"/><stop offset="1" stop-color="#141a30"/></linearGradient></defs><rect x="6" y="2" width="12" height="20" rx="3" fill="url(#'+id+')" stroke="rgba(255,255,255,.35)" stroke-width=".3"/><g fill="rgba(8,12,26,.88)" stroke="rgba(255,255,255,.75)" stroke-width=".45">'+CAM[k]+'</g>'+(br?'<path d="M14.2 11l-1.6 2.6 1.4 1.4-1.8 3" fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".3"/>':"")+'</svg>'}
@@ -400,7 +401,7 @@ const bw=b=>'<span class="bw" style="color:'+BC[b]+'">'+(b==="Apple"?'<svg viewB
 app("museum").h=()=>{
  const f=n=>MUS.find(p=>p[1]===n),t=(n,l,c)=>'<div class="t'+(c||"")+'">'+pho(n,f(n)[0])+'<b>'+n+'</b><small>'+l+'</small></div>';
  let o='<h2 class="h">Phone Museum</h2><p class="sub">Every phone I\'ve owned, one room per brand. '+MUS.length+' phones.</p><div class="sec">Hall of fame</div><div class="pod">'+t("OnePlus 15","2ND")+t("OnePlus Open","★ FAVORITE"," f")+t("Galaxy A52s 5G","3RD · GOAT")+'</div>';
- ["Samsung","Apple","OnePlus","OPPO","vivo","LG","Nothing"].forEach(b=>{const l=MUS.filter(p=>p[0]===b).sort((x,y)=>y[2]-x[2]);
+ ["Samsung","Apple","OnePlus","OPPO","vivo","Huawei","LG","Nothing"].forEach(b=>{const l=MUS.filter(p=>p[0]===b).sort((x,y)=>y[2]-x[2]);
   o+='<div class="sec" style="display:flex;align-items:center;gap:8px">'+bw(b)+'<span>· '+l.length+'</span></div><div class="cd" style="display:block;padding:6px 14px">'+l.map(p=>'<div class="ph">'+pho(p[1],b,/BROKEN/.test(p[3]))+'<div><b>'+esc(p[1])+'</b><em>'+p[2]+' · '+esc(p[4])+'</em></div><span class="st '+stc(p[3])+'">'+p[3]+'</span></div>').join("")+'</div>'});
  return o};
 /* home screens */
