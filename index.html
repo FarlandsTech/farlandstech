@@ -135,7 +135,7 @@ button.kit{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:24p
 @media(min-width:720px){.cols.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* brighter waves in dark mode */
-:root[data-theme=dark] .bg{filter:invert(1) brightness(3.4) contrast(1.1);opacity:.72}
+:root[data-theme=dark] .bg{filter:invert(1) contrast(1.25) brightness(.85);opacity:.55}
 .card.pc{overflow:hidden;isolation:isolate}
 /* X9 Ultra: white half fading into space */
 .card.pc[data-fx=stars]{min-height:150px;padding-right:44%;color:#14171b;--mute:#41474f;border-color:#ffffff38;background:
@@ -152,7 +152,9 @@ button.kit{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:24p
 .comet{width:46px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#9fc0ff)}
 .void{width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(circle,#000 42%,transparent 70%),conic-gradient(#0000,#7b4dff,#ff9d4d,#0000 60%,#4d6bff,#0000);-webkit-mask:radial-gradient(circle,#000 55%,transparent 71%);mask:radial-gradient(circle,#000 55%,transparent 71%)}
 .dust{width:4px;height:4px;border-radius:50%;background:#c9b6ff}
-.rose{width:32px;height:32px}.rose svg{width:100%;height:100%}
+.rose{width:32px;height:32px}.leaf{width:26px;height:26px}.rose svg,.leaf svg{width:100%;height:100%}
+.fx i.haze{left:0;width:100%;height:100%;background:linear-gradient(100deg,transparent,#b98d58cc 30%,#f3dfb8ee 55%,#a87c48aa 78%,transparent)}
+.grain{height:2px;border-radius:2px;background:#7d5626}
 </style>
 </head>
 <body>
@@ -218,7 +220,8 @@ const pic=p=>p.image?`<img src="${p.image}" alt="${p.title}" loading="lazy">`:''
 const PHONE_COLORS={"OPPO Find X9 Ultra":['linear-gradient(135deg,#fff,#e6e9ec)','#16181b'],"iPhone 16":['linear-gradient(135deg,#2a2b2e,#050506)','#f5f5f6'],"Samsung Galaxy S21 FE":['linear-gradient(135deg,#b51268,#7d0b55)','#fff']};
 const HOF_COLORS={"OnePlus Open":['linear-gradient(135deg,#092520,#1d5a4b 65%,#4d8a76)','#f1f8f5'],"OnePlus 15":['linear-gradient(135deg,#a68f70,#d8c6a6 55%,#eee2ca)','#241c11']};
 /* Tap animation for each top card: stars, hole or roses */
-const FX={"OPPO Find X9 Ultra":'stars',"iPhone 16":'hole',"Samsung Galaxy S21 FE":'roses'};
+const FX={"OPPO Find X9 Ultra":'stars',"iPhone 16":'hole',"Samsung Galaxy S21 FE":'roses',"OnePlus Open":'leaves',"OnePlus 15":'sand'};
+const LEAF='<svg viewBox="0 0 40 40"><path d="M4 36C2 14 16 3 37 3 38 26 24 39 4 36z" fill="currentColor"/><path d="M5 35L30 10M15 25v-9M21 19h9" fill="none" stroke="#0a3b27" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const ROSE='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ff4fae"/><path d="M20 4q15 3 14 18-6 14-20 11Q3 27 7 15q5-9 16-7 9 4 6 14-5 9-13 5-6-6 0-11 6-3 8 3-1 5-6 3" fill="none" stroke="#8c0755" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function play(card,kind){
  const layer=document.createElement('span');layer.className='fx';card.append(layer);
@@ -234,6 +237,11 @@ function play(card,kind){
   for(let i=0;i<28;i++){const x=r()*W,y=r()*H;add('dust',x,y,[{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.3},{opacity:0,transform:`translate(${cx-x}px,${cy-y}px) scale(.1)`}],{duration:600+r()*400,delay:r()*300,easing:'ease-in'})}
  }
  if(kind=='roses')for(let i=0;i<14;i++)add('rose',r()*(W-30),r()*(H-30),[{opacity:0,transform:'scale(0) rotate(-120deg)'},{opacity:1,transform:`scale(${.7+r()*.7}) rotate(0)`,offset:.5},{opacity:0,transform:`translateY(30px) scale(1) rotate(60deg)`}],{duration:900+r()*300,delay:r()*250},ROSE);
+ if(kind=='leaves')for(let i=0;i<22;i++){const x=r()*W,y=r()*H-40,dx=30+r()*60,a=r()*360;add('leaf',x,y,[{opacity:0,transform:`translate(0,-20px) rotate(${a}deg) scale(.5)`},{opacity:1,transform:`translate(${-dx/2}px,30px) rotate(${a+110}deg)`,offset:.45},{opacity:0,transform:`translate(${dx/3}px,90px) rotate(${a+240}deg)`}],{duration:850+r()*350,delay:r()*200},LEAF);layer.lastChild.style.color=['#7ed89a','#3fae6c','#b5e8a0'][i%3]}
+ if(kind=='sand'){
+  add('haze',0,0,[{opacity:0,transform:'translateX(-100%)'},{opacity:.95,transform:'translateX(-20%)',offset:.5},{opacity:0,transform:'translateX(70%)'}],{duration:1300,easing:'linear'});
+  for(let i=0;i<90;i++){const y=r()*H;add('grain',-30,y,[{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.2},{opacity:0,transform:`translate(${W+60}px,${(r()-.5)*50}px)`}],{duration:400+r()*450,delay:r()*500,easing:'linear'});layer.lastChild.style.width=4+r()*14+'px'}
+ }
  setTimeout(()=>layer.remove(),1400);
 }
 const paint=(m,t)=>m[t]?`--pb:${m[t][0]};--pf:${m[t][1]};`:'';
@@ -248,7 +256,7 @@ function list(){
  const jump=names.filter(n=>phones.some(p=>brand(p)==n&&hit(p)));
  const all=names.map(n=>{const l=phones.filter(p=>brand(p)==n&&hit(p)).sort((a,b)=>b.year-a.year);return l.length?`<div id="b-${n}" class="bsec" style="--c:${BRANDS[n]||'#718096'}"><h3 class="bh ${n}">${n} <small>${l.length}</small></h3><div class="grid">${l.map(p=>phone(p,'brand',BRANDS[n])).join('')}</div></div>`:''}).join('');
  $('#list').innerHTML=(top.length?`<h2>Daily Driver &amp; Active</h2><div class="grid top">${top.map(p=>phone(p,p.status)).join('')}</div>`:'')
- +(fame.length?`<h2>Hall of Fame</h2><div class="fame">${fame.map(([p,i])=>`<button class="card hof ${HOF_COLORS[p.title]?'pc':''}" style="--g:${GRAD[i%3]};${paint(HOF_COLORS,p.title)}" data-phone="${phones.indexOf(p)}"><strong>${i+1}</strong><b>${p.title}</b><span class="mono">${meta(p)}</span><small>${p.note}</small></button>`).join('')}</div>`:'')
+ +(fame.length?`<h2>Hall of Fame</h2><div class="fame">${fame.map(([p,i])=>`<button class="card hof ${HOF_COLORS[p.title]?'pc':''}" style="--g:${GRAD[i%3]};${paint(HOF_COLORS,p.title)}" ${FX[p.title]?`data-fx="${FX[p.title]}"`:''} data-phone="${phones.indexOf(p)}"><strong>${i+1}</strong><b>${p.title}</b><span class="mono">${meta(p)}</span><small>${p.note}</small></button>`).join('')}</div>`:'')
  +(all?`<h2>All phones by brand</h2><div class="jump">${jump.map(n=>`<button data-jump="${n}">${n}</button>`).join('')}</div>${all}`:'<p class="mute">No phones match. Try another name or brand.</p>');
 }
 const info=(t,s,c,i)=>`<div class="card" style="--c:${c};--n:${i};border-top:3px solid ${c}"><h3>${t}</h3><small>${s}</small></div>`;
