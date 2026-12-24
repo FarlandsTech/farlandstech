@@ -4,164 +4,228 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FarlandsTech</title>
+<meta name="description" content="FarlandsTech: smartphones, tech and photography.">
 <link rel="icon" href="profile.png">
 <link rel="apple-touch-icon" href="profile.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono&display=swap">
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--ink:#1d1f23;--mute:#646b76;--line:#dde1e8;--studio:#f4f2ed;color-scheme:light}
-:root[data-theme=dark]{--bg:#151618;--card:#1d1f22;--ink:#eef0f2;--mute:#9aa1ab;--line:#2f3237;--studio:#292a2c;color-scheme:dark}
+:root{--bg:#f3f7fa;--card:rgba(255,255,255,.76);--solid:#fbfdfe;--ink:#17222d;--mute:#566775;--line:rgba(96,130,155,.24);--wave:#8fa9bd;--hi:#fff;--orange:#ff7a1a;--shadow:0 1px 2px #1e3c5510,0 8px 24px #1e3c5512;--r-xl:28px;--r-lg:20px;--r-md:14px;--r-pill:999px;--ease:cubic-bezier(.25,1.25,.4,1);color-scheme:light}
+:root[data-theme=dark]{--bg:#12161a;--card:rgba(31,37,43,.78);--solid:#1c2228;--ink:#edf3f7;--mute:#9dadbb;--line:rgba(170,200,220,.16);--wave:#71889a;--hi:#000;--shadow:0 8px 24px #0006;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom))}
+html{background:var(--bg)}
+html:has(dialog[open]){overflow:hidden}
+body{color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100dvh;overflow-x:clip;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));transition:color .3s}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
-header,nav,main,footer{max-width:640px;margin:0 auto}
-header{padding-top:16px;position:relative}
-#theme{position:absolute;right:0;top:20px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px}
-.id{display:flex;gap:12px;align-items:center;padding-right:76px}
-.id img{width:56px;height:56px;border-radius:16px}
-h1{font-size:21px;line-height:1.2}
-.id p,small,footer,.mute{color:var(--mute);font-size:13px}
-.quick{display:flex;gap:8px;margin:14px 0 6px}
-.quick a,.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;min-width:42px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:500}
-.quick .hero,.btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.quick .hero{flex:1}
-.btn{width:100%;margin-top:12px}
-svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav{position:sticky;top:env(safe-area-inset-top);z-index:2;background:var(--bg);padding:8px 0;display:flex;gap:4px}
-nav button,.chips button{flex:1;padding:8px;border-radius:99px;font-weight:500;color:var(--mute)}
-[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
-main{animation:fade .18s}
-body.wide main{max-width:960px}
-@keyframes fade{from{opacity:0}}
-.row,.card{border:1px solid var(--line);background:var(--card);border-radius:16px;text-align:left;width:100%}
-.row{display:flex;gap:12px;align-items:center;padding:11px 14px;margin-top:8px}
-.row span{flex:1}.row b,.row small{display:block;font-weight:500}
-h2{font-size:15px;margin:22px 0 4px}
-.now{padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:8px;font-size:13px}
-input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:8px;font-size:16px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
-.chips button{flex:none;border:1px solid var(--line);padding:5px 12px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
-.card{overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--studio)}
-.card div{padding:12px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;flex:1}
-.mono{font:12px 'JetBrains Mono',ui-monospace,monospace;color:var(--mute)}
-.pill{font-size:12px;border-radius:99px;padding:1px 9px;background:color-mix(in srgb,var(--c,#8a919c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c,#8a919c) 45%,transparent);margin-top:auto}
-.daily{--c:#2563eb}.active{--c:#10b981}.sale{--c:#f59e0b}
-.shelf{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-.shelf .card{flex:0 0 76%;scroll-snap-align:start;padding:36px 16px 16px}
-.row:active,.card:active,.btn:active,.quick a:active{transform:scale(.98)}
-.row:hover,.card:hover{border-color:var(--mute)}
-@media(hover:hover){.card:hover{transform:translateY(-2px)}}
-dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow:auto}
-dialog[open]{animation:up .2s}
-@keyframes up{from{transform:translateY(30px);opacity:0}}
-dialog::backdrop{background:#0007}
-dialog img{width:100%;max-height:45dvh;object-fit:contain;background:var(--studio);border-radius:14px;margin-bottom:12px}
-dialog p,dialog ul{margin-top:10px}
-.x{float:right;padding:4px 8px}
-footer{margin-top:32px;text-align:center}
-@media(min-width:700px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .shelf{display:grid;grid-template-columns:repeat(3,1fr)}
- dialog{margin:auto;max-width:520px;border-radius:22px}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.bg,.sheen{position:fixed;inset:-40px 0;width:100%;height:calc(100% + 80px);z-index:-1;pointer-events:none}
+.bg{fill:none;stroke-width:.7}
+.sheen{background:linear-gradient(115deg,transparent 35%,rgba(150,205,240,.13) 50%,transparent 65%);animation:sheen 14s ease-in-out infinite alternate}
+@keyframes sheen{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+header,nav,main,footer{max-width:980px;margin-inline:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px 0 8px}
+header>img{width:68px;height:68px;border-radius:var(--r-lg);box-shadow:0 0 0 2px var(--orange),var(--shadow)}
+.who{flex:1;min-width:0}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.who p,small,.mute,footer{color:var(--mute);font-size:13px}
+#theme{width:44px;height:44px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);font-size:19px;color:var(--orange)}
+.quick{display:flex;gap:8px;width:100%}
+.quick a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);color:var(--c)}
+.quick a:first-child{flex:2.4;background:var(--orange);border-color:var(--orange);color:#1d1004;font-weight:600}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:5;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;margin-block:8px 18px;max-width:520px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:var(--r-pill);background:var(--orange);transition:transform .45s var(--ease)}
+nav button{position:relative;height:40px;font-weight:600;color:var(--mute);border-radius:var(--r-pill);transition:color .25s}
+nav [aria-selected=true]{color:#1d1004}
+.grid>:nth-child(2n){--n:1}.grid>:nth-child(3n){--n:2}.typing *{animation:none!important}
+.view>*,.cols>*,.grid>*,.fame>*{animation:up .45s var(--ease) backwards;animation-delay:calc(var(--n,0)*35ms)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.card{--c:var(--orange);position:relative;border:1px solid var(--line);background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px;min-width:0}
+a.card,button.card{display:block;width:100%;text-align:left;transition:transform .3s var(--ease),border-color .2s}
+a.card:active,button.card:active,.quick a:active,.btn:active{transform:scale(.98)}
+@media(hover:hover){a.card:hover,button.card:hover{transform:translateY(-3px);border-color:var(--c)}.card:hover .go{transform:translateX(4px)}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+a.row,button.row,.row{display:flex;align-items:center;gap:13px;padding:12px 14px}
+.badge{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:var(--r-md);color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}.grow b,.grow small{display:block}
+.go{color:var(--c);transition:transform .3s var(--ease)}
+h2{font-size:19px;letter-spacing:-.01em;margin:28px 0 10px}
+h3{font-size:15px}
+.view>h2:first-child{margin-top:0}
+input{width:100%;height:48px;padding:0 18px;font-size:16px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phone img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;margin-bottom:8px}
+.phone b{display:block;line-height:1.3;overflow-wrap:anywhere}
+.mono{display:block;font:12px 'JetBrains Mono',ui-monospace,monospace;color:var(--mute);margin:4px 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.daily{--c:#ff7a1a}.active{--c:#14a875}
+.top .phone{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.top .daily{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,var(--orange) 20%,var(--solid)),var(--card) 65%)}
+.fame{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+button.hof{min-height:170px;border-radius:var(--r-xl);padding:22px;color:#fff;border-color:#fff3;background:var(--g);overflow:hidden}
+.hof strong{position:absolute;right:16px;top:-6px;font-size:92px;font-weight:800;opacity:.22}
+.hof b{display:block;font-size:25px;margin-top:38px;line-height:1.2}
+.hof .mono,.hof small{color:#fffd}
+.brand{border-color:color-mix(in srgb,var(--c) 38%,transparent)}
+h3.bh{display:flex;align-items:center;gap:9px;margin:20px 0 9px}
+.bh:before{content:"";width:6px;height:20px;border-radius:var(--r-pill);background:var(--c)}
+.Nothing:before{width:10px;height:10px;background:#e5141f}
+.work{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.me{text-align:center;border-radius:var(--r-xl);align-self:start}
+.me img{width:min(100%,260px);aspect-ratio:1;object-fit:cover;border-radius:var(--r-xl);box-shadow:0 0 0 3px var(--orange),var(--shadow);margin:6px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.about p{margin-top:10px}.about{border-top:3px solid var(--orange)}
+ul{padding-left:20px;margin-top:8px}li::marker{color:var(--orange)}
+dialog{color:var(--ink);background:var(--solid);border:1px solid var(--line);width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:sheet .45s var(--ease)}
+dialog.shut{animation:sheet .2s ease-in reverse forwards}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}}
+dialog::backdrop{background:#08121a99}
+.x{float:right;width:40px;height:40px;border-radius:var(--r-pill);border:1px solid var(--line)}
+dialog h2{margin:4px 50px 8px 0}dialog p{margin:10px 0}
+dialog>div>img{display:block;width:100%;max-height:45dvh;object-fit:contain;border-radius:var(--r-lg)}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+a.clip{min-height:130px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--g)}
+.btn{display:flex;justify-content:center;width:100%;padding:13px;margin-top:14px;border-radius:var(--r-pill);background:var(--orange);color:#1d1004;font-weight:600;transition:transform .2s}
+footer{text-align:center;margin-top:40px}
+@media(min-width:720px){
+header>img{width:84px;height:84px}h1{font-size:32px}.quick{width:380px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.top{grid-template-columns:2fr 1fr 1fr}.top .daily{grid-column:auto}
+.work{grid-template-columns:300px minmax(0,1fr)}.me{position:sticky;top:80px}
+dialog{margin:auto;max-width:540px;border-radius:var(--r-xl)}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg class="bg" id="waves" viewBox="0 0 600 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="sheen"></div>
 <header>
- <button id="theme" aria-label="Dark mode">☀︎ / ☾</button>
- <div class="id"><img src="profile.png" alt="FLT"><div><h1>FarlandsTech</h1><p>Smartphones, camera testing and tech.</p></div></div>
+ <img src="profile.png" alt="FarlandsTech profile picture">
+ <div class="who"><h1>FarlandsTech</h1><p>Smartphones, tech and photography.</p></div>
+ <button id="theme"></button>
  <div class="quick" id="quick"></div>
 </header>
-<nav id="tabs"></nav>
-<main id="view"></main>
-<footer>© <span id="yr"></span> FarlandsTech · <a href="https://www.tiktok.com/@solarized.io">Inspired by solarized.io</a></footer>
+<nav role="tablist"><i id="ind"></i></nav>
+<main><div class="view" id="view"></div></main>
+<footer>© <span id="yr"></span> FarlandsTech<br><a href="https://www.tiktok.com/@solarized.io" target="_blank" rel="noopener">Inspired by solarized.io :)</a></footer>
 <dialog id="sheet"><button class="x" aria-label="Close">✕</button><div id="body"></div></dialog>
 <script>
+/* ===== EDIT YOUR PHONES HERE =====
+   status: "daily", "active" or "". image: file name such as "oneplus-open.jpg". sale: your listing link. */
+const phones = [
+ {"title": "OPPO Find X9 Ultra", "code": "PMA120", "storage": "12+512 GB", "year": "2026", "status": "daily", "note": "My main phone. 6.82\" 144 Hz AMOLED, Snapdragon 8 Elite Gen 5, Hasselblad cameras, 7,050 mAh.", "image": "", "sale": ""},
+ {"title": "iPhone 16", "code": "", "storage": "", "year": "2024", "status": "active", "note": "Borrowed. My B-cam.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S21 FE", "code": "", "storage": "", "year": "2022", "status": "active", "note": "My secondary phone.", "image": "", "sale": ""},
+ {"title": "OnePlus Open", "code": "", "storage": "", "year": "2023", "status": "", "note": "Probably my favorite phone I ever used. I want to buy it again.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy A52s 5G", "code": "", "storage": "", "year": "2021", "status": "", "note": "This one is my goat. It has a broken screen though.", "image": "", "sale": ""},
+ {"title": "LG Wing", "code": "", "storage": "", "year": "2020", "status": "", "note": "Very cool phone, but it feels like they only focused on the swivel mechanism.", "image": "", "sale": ""},
+ {"title": "LG G5", "code": "", "storage": "", "year": "2016", "status": "", "note": "Another LG banger, but the battery is the worst I ever experienced. Broken.", "image": "", "sale": ""},
+ {"title": "vivo X5Max+", "code": "", "storage": "", "year": "2015", "status": "", "note": "Still have it. It's very thin and comfy to hold.", "image": "", "sale": ""},
+ {"title": "Nothing Phone (1)", "code": "", "storage": "", "year": "2022", "status": "", "note": "I loved the Glyph lights, but that was the only good thing about that phone.", "image": "", "sale": ""},
+ {"title": "Huawei Mate 60 Pro", "code": "", "storage": "", "year": "2023", "status": "", "note": "HarmonyOS was amazing, and kinda the only good part of this phone.", "image": "", "sale": ""},
+ {"title": "OnePlus 15", "code": "", "storage": "", "year": "2025", "status": "", "note": "I loved this phone so much. I'd still main it if I hadn't bought the Find X9 Ultra.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S24 Ultra", "code": "", "storage": "", "year": "2024", "status": "", "note": "My main from June, kept for 11 months. I didn't really like it.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S24", "code": "", "storage": "", "year": "2024", "status": "", "note": "My secondary in winter 2025. Quite comfy to hold, but I traded it.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy A55", "code": "", "storage": "", "year": "2024", "status": "", "note": "My main from Dec 31 until June. I hated this phone.", "image": "", "sale": ""},
+ {"title": "OPPO Find X6", "code": "", "storage": "", "year": "2023", "status": "", "note": "I didn't really like this phone, but it's still a cool one.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S21 Ultra", "code": "", "storage": "", "year": "2021", "status": "", "note": "Sat in my collection for a while, then I sold it because it felt mid.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S21+", "code": "", "storage": "", "year": "2021", "status": "", "note": "Bought with a broken back and sold it for a €40 profit.", "image": "", "sale": ""},
+ {"title": "iPhone 12 Pro", "code": "", "storage": "", "year": "2020", "status": "", "note": "Got it for €50. Loved it on iOS 18, then sold it later.", "image": "", "sale": ""},
+ {"title": "iPhone 11 Pro", "code": "", "storage": "", "year": "2019", "status": "", "note": "It felt so mid on iOS 26. I sold it the same day I got it.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S10+", "code": "", "storage": "", "year": "2019", "status": "", "note": "I have two, both broken. I'll repair them soon.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S8", "code": "", "storage": "", "year": "2017", "status": "", "note": "I had two. Sold one, and the other is completely broken in my collection.", "image": "", "sale": ""},
+ {"title": "iPhone 7 Plus", "code": "", "storage": "", "year": "2016", "status": "", "note": "The red one is so pretty. I still have it.", "image": "", "sale": ""},
+ {"title": "iPhone 7", "code": "", "storage": "", "year": "2016", "status": "", "note": "It's iCloud locked, so I can't download anything. Still cool, I guess.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S6 edge+", "code": "", "storage": "", "year": "2015", "status": "", "note": "My dad's old main. I sold it recently.", "image": "", "sale": ""},
+ {"title": "Samsung Galaxy S6", "code": "", "storage": "", "year": "2015", "status": "", "note": "I had two. Sold one and kept a broken one.", "image": "", "sale": ""}
+];
+/* Hall of Fame, in rank order. Use the exact phone titles. */
+const HALL_OF_FAME = ["OnePlus Open","OnePlus 15"];
+
 const $=s=>document.querySelector(s),EMAIL='samsungs24ultragoat@gmail.com',TT='https://www.tiktok.com/@farlandstech';
-const ico={YouTube:'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5v5l4.500-2.5z"/>',Vinted:'<path d="M5 6l6 13 8-15"/>',Discord:'<path d="M5 17c0-4 1-7 2-10q5-2 10 0c1 3 2 6 2 10q-3 3-5 0h-4q-2 3-5 0"/><path d="M9 12h.01M15 12h.01"/>',Email:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',TikTok:'<path d="M14 4v11a4 4 0 1 1-4-4M14 4q1 4 5 5"/>',X:'<path d="M5 4l14 16M19 4L5 20"/>'};
-const svg=n=>`<svg viewBox="0 0 24 24">${ico[n]||''}</svg>`;
-const LINKS=[['TikTok','Main platform, @farlandstech',TT],['YouTube','Not my focus yet, coming soon','https://www.youtube.com/channel/UCwQjS4ojSVepIKLWliLctRw'],['Vinted','Phones and tech for sale','https://www.vinted.com/member/266298289'],['Discord','Join the Farcord community','https://discord.gg/farcord'],['X','@farlandstech','https://x.com/farlandstech'],['Email',EMAIL,'mailto:'+EMAIL]];
-// Add up to 6. "shot" shows a "Shot on" badge when filled in.
-const WORK=[{t:'Favorite video',url:TT+'/video/7697926987934993697',shot:''},{t:'Favorite photo post',url:TT+'/photo/7700173035898146081',shot:''}];
-const SETUP=[['Camera','Canon EOS M50 Mark II, plus lighting'],['Desk','Lenovo ThinkPad T490 and monitor'],['Audio','Galaxy Buds 3 Pro'],['Editing','Photopea'],['Tinkering','Android modding and emulation']];
-const STATUS={daily:'Daily Driver',active:'Active',classic:'Classic',archive:'Archive',sale:'For Sale'};
-let phones=[],failed=false,filter='all',query='';
-const statusOf=p=>p.sale?'sale':p.status;
-const pill=s=>`<span class="pill ${s}">${STATUS[s]}</span>`;
-const row=(t,s,attr,tag='a')=>`<${tag} class="row" ${attr}>${ico[t]?svg(t):''}<span><b>${t}</b><small>${s}</small></span>›</${tag}>`;
-const clips=()=>WORK.map(w=>`<a class="card" href="${w.url}" target="_blank" rel="noopener"><b>${w.t}</b><small>Watch on TikTok</small>${w.shot?`<span class="mono">Shot on ${w.shot}</span>`:''}</a>`).join('');
-function cards(){
- const list=phones.map((p,i)=>[p,i]).filter(([p])=>(filter=='all'||statusOf(p)==filter)&&`${p.title} ${p.code} ${p.year}`.toLowerCase().includes(query));
- $('#grid').innerHTML=failed?'<p>The phone list didn’t load. Refresh to try again.</p>':list.map(([p,i])=>`<button class="card" data-phone="${i}">${p.image?`<img src="${p.image}" alt="${p.title}" loading="lazy">`:''}<div><b>${p.title}</b><span class="mono">${[p.code,p.storage,p.year].filter(Boolean).join(' / ')}</span>${pill(statusOf(p))}</div></button>`).join('')||'<p class="mute">No phones match. Try another name or filter.</p>';
+const ico={TikTok:'M14 4v11a4 4 0 1 1-4-4M14 4q1 4 5 5',YouTube:'M7 6h10q4 0 4 4v4q0 4-4 4H7q-4 0-4-4v-4q0-4 4-4zM10 9.5v5l4.5-2.5z',Vinted:'M5 6l6 13 8-15',Discord:'M5 17c0-4 1-7 2-10q5-2 10 0c1 3 2 6 2 10q-3 3-5 0h-4q-2 3-5 0M9 12h.01M15 12h.01',X:'M5 4l14 16M19 4L5 20',Email:'M3 6h18v12H3zM4 7l8 6 8-6',Kit:'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3 3 0 1 0 .01 0'};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${ico[n]}"/></svg>`;
+const LINKS=[['TikTok','@farlandstech, my main platform',TT,'#ff2d6f'],['YouTube','Not my focus right now, coming later','https://www.youtube.com/channel/UCwQjS4ojSVepIKLWliLctRw','#f03a3a'],['Vinted','Phones and tech for sale','https://www.vinted.com/member/266298289','#0a9fa8'],['Discord','Join the Farcord community','https://discord.gg/farcord','#5865f2'],['X','@farlandstech','https://x.com/farlandstech','#7c8a9c'],['Email',EMAIL,'mailto:'+EMAIL,'#e8690b']];
+const ext=u=>u.startsWith('http')?' target="_blank" rel="noopener"':'';
+const row=([n,s,u,c],i)=>`<a class="card row" style="--c:${c};--n:${i}" href="${u}"${ext(u)}><span class="badge">${svg(n)}</span><span class="grow"><b>${n}</b><small>${s}</small></span><span class="go">›</span></a>`;
+const BRANDS={OPPO:'#0f9d74',OnePlus:'#d91e36',Samsung:'#2457d6',Apple:'#8796a8',LG:'#a12a52',Huawei:'#e32b20',Nothing:'var(--ink)',vivo:'#1684ff'};
+const brand=p=>p.title.startsWith('iPhone')?'Apple':p.title.split(' ')[0];
+const LABEL={daily:'Daily Driver',active:'Active'};
+const tag=s=>LABEL[s]?`<span class="tag ${s}">${LABEL[s]}</span>`:'';
+const meta=p=>[p.code,p.storage,p.year].filter(Boolean).join(' / ');
+const pic=p=>p.image?`<img src="${p.image}" alt="${p.title}" loading="lazy">`:'';
+const phone=(p,cls,c)=>`<button class="card phone ${cls}" ${c?`style="--c:${c}"`:''} data-phone="${phones.indexOf(p)}">${pic(p)}<b>${p.title}</b><span class="mono">${meta(p)}</span>${tag(p.status)}</button>`;
+const GRAD=['linear-gradient(135deg,#8a0f24,#e0344a 60%,#ff8a3d)','linear-gradient(135deg,#0b2a3c,#17677f 60%,#58b9b4)','linear-gradient(135deg,#2c1a55,#6542b8 60%,#c06fc4)'];
+let query='';
+function list(){
+ const hit=p=>`${p.title} ${brand(p)} ${p.code} ${p.year}`.toLowerCase().includes(query);
+ const top=phones.filter(p=>p.status&&hit(p)).sort((a,b)=>(b.status=='daily')-(a.status=='daily'));
+ const fame=HALL_OF_FAME.map((t,i)=>[phones.find(p=>p.title==t),i]).filter(([p])=>p&&hit(p));
+ const names=[...new Set([...Object.keys(BRANDS),...phones.map(brand)])];
+ const all=names.map(n=>{const l=phones.filter(p=>brand(p)==n&&hit(p)).sort((a,b)=>b.year-a.year);return l.length?`<div style="--c:${BRANDS[n]||'#718096'}"><h3 class="bh ${n}">${n} <small>${l.length}</small></h3><div class="grid">${l.map(p=>phone(p,'brand',BRANDS[n])).join('')}</div></div>`:''}).join('');
+ $('#list').innerHTML=(top.length?`<h2>Daily Driver &amp; Active</h2><div class="grid top">${top.map(p=>phone(p,p.status)).join('')}</div>`:'')
+ +(fame.length?`<h2>Hall of Fame</h2><div class="fame">${fame.map(([p,i])=>`<button class="card hof" style="--g:${GRAD[i%3]}" data-phone="${phones.indexOf(p)}"><strong>${i+1}</strong><b>${p.title}</b><span class="mono">${meta(p)}</span><small>${p.note}</small></button>`).join('')}</div>`:'')
+ +(all?`<h2>All phones by brand</h2>${all}`:'<p class="mute">No phones match. Try another name or brand.</p>');
 }
+const info=(t,s,c,i)=>`<div class="card" style="--c:${c};--n:${i};border-top:3px solid ${c}"><h3>${t}</h3><small>${s}</small></div>`;
 const TABS={
- Links:()=>`<div class="now"><b>Current rotation</b><br>Pocket: OPPO Find X9 Ultra. Vertical B-roll: iPhone 16.<br><small>Updated December 2026</small></div>`+LINKS.map(l=>row(l[0],l[1],`href="${l[2]}" target="_blank" rel="noopener"`)).join('')+row('Media kit','For brands and creators','data-kit','button'),
- Phones:()=>`<input id="q" type="search" placeholder="Search phones" aria-label="Search phones" value="${query}"><div class="chips">${['all',...Object.keys(STATUS).filter(s=>phones.some(p=>statusOf(p)==s))].map(s=>`<button data-filter="${s}" aria-pressed="${s==filter}">${STATUS[s]||'All'}</button>`).join('')}</div><div class="grid" id="grid"></div>`,
- Work:()=>`<h2>Highlights</h2><div class="shelf">${clips()}</div>`,
- Setup:()=>SETUP.map(([a,b])=>`<div class="row"><span><b>${a}</b><small>${b}</small></span></div>`).join('')
+ Links:()=>`<div class="cols">${LINKS.map(row).join('')}<button class="card row" style="--c:#9c63ff;--n:6" data-kit><span class="badge">${svg('Kit')}</span><span class="grow"><b>Media kit</b><small>For brands and creators</small></span><span class="go">›</span></button></div>`,
+ Phones:()=>`<input id="q" type="search" placeholder="Search phones or brands" aria-label="Search phones" value="${query.replace(/"/g,'&quot;')}"><div id="list"></div>`,
+ Work:()=>`<div class="work">
+ <aside class="card me"><img src="profile.png" alt="FarlandsTech"><h2 style="margin:0">FarlandsTech</h2><small>Smartphones, tech and photography</small><div class="chips"><span class="tag">Open for collabs</span><span class="tag">Find X9 Ultra</span><span class="tag">TikTok first</span></div></aside>
+ <div style="--n:2">
+ <section class="card about"><h3>About me</h3><p><b>Hey, I'm the person behind FarlandsTech.</b></p><p>I've always been interested in technology, especially smartphones and everything that makes them interesting. I enjoy exploring new devices, I am exploring PCs now, comparing cameras, testing different features and experimenting with things you wouldn't normally see in everyday use.</p><p>I started FarlandsTech to share that interest through content, whether it's showcasing a phone, sharing my opinion or making fun content.</p><p>Outside of making content, I'm also into photography, which pairs well with my Find X9 Ultra.</p><p>Thanks for stopping by!</p></section>
+ <h2>What I do</h2><div class="cols">${info('Content','Phone showcases, opinions and fun experiments. Short-form first, mainly on TikTok.','#14a875',1)}${info('Phones and photography',"Smartphones are the main thing, PCs are next. Photography fits right in, especially with the Find X9 Ultra.",'#3d7cff',2)}${info('How I review',"I use the device, compare it with others and push its features, including the odd ones you don't see every day.",'#9c63ff',3)}${info('Where to find me',"TikTok is my main platform. I'm also on X, there's a Discord server (Farcord) and YouTube is planned for later.",'#ff2d6f',4)}</div>
+ <h2>Work with me</h2><section class="card"><p>Interested in working together on smartphone, technology or photography content? Send me an email and let's talk. I want to work with:</p><ul><li>Brands that make or sell phone accessories (cases, powerbanks, etc.)</li><li>Phone manufacturers (to review phones)</li><li>Brands that make or sell peripherals (keyboards, mice, etc.)</li><li>Audio companies</li><li>PC companies</li><li>Display companies (monitors for example)</li><li>Something that correlates to my content</li></ul><button class="btn" data-copy>Copy Email</button></section>
+ <h2>Find me</h2><div class="cols">${LINKS.slice(0,5).map(row).join('')}</div></div></div>`,
+ Setup:()=>`<div class="cols">${[['Camera','Canon EOS M50 Mark II, plus lighting','#ff7a1a'],['Desk','Lenovo ThinkPad T490 and monitor','#e32b20'],['Audio','Galaxy Buds 3 Pro','#2457d6'],['Editing','Photopea','#14a875'],['Tinkering','Android modding and emulation','#9c63ff']].map((a,i)=>info(...a,i)).join('')}</div>`
 };
-let tab='Links';
+const names=Object.keys(TABS),nav=$('nav');
+nav.insertAdjacentHTML('beforeend',names.map(n=>`<button role="tab" data-tab="${n}">${n}</button>`).join(''));
 function show(t){
- tab=TABS[t]?t:'Links';
- $('#tabs').innerHTML=Object.keys(TABS).map(k=>`<button data-tab="${k}" aria-pressed="${k==tab}">${k}</button>`).join('');
- document.body.classList.toggle('wide',tab=='Phones'||tab=='Work');
- const v=$('#view');v.style.animation='none';v.innerHTML=TABS[tab]();v.offsetWidth;v.style.animation='';
- if(tab=='Phones')cards();
+ if(!TABS[t])t='Links';
+ $('#ind').style.transform=`translateX(${names.indexOf(t)*100}%)`;
+ nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==t));
+ $('#view').innerHTML=TABS[t]();if(t=='Phones')list();
 }
-function open(html){$('#body').innerHTML=html;$('#sheet').showModal()}
-const kit=()=>`<h2>Media kit</h2><p>Smartphone hardware, camera testing and Chinese-ROM devices.</p><ul><li>Natural colors</li><li>Real bokeh</li><li>Smooth 1x to 2x zoom transitions</li><li>No artificial oversharpening</li></ul><h2>Selected clips</h2>${WORK.map(w=>row(w.t,'TikTok',`href="${w.url}" target="_blank" rel="noopener"`)).join('')}<p class="mute">${EMAIL}</p><button class="btn" data-copy>Copy Email</button>`;
-document.addEventListener('click',async e=>{
- const b=e.target.closest('button');
- if(e.target.id=='sheet'){const r=e.target.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)e.target.close()}
- if(!b)return;const d=b.dataset;
- if(d.tab){history.replaceState(0,'','#'+d.tab);show(d.tab)}
- if(d.filter){filter=d.filter;show('Phones')}
- if(d.phone){const p=phones[d.phone];open(`${p.image?`<img src="${p.image}" alt="${p.title}">`:''}<h2>${p.title}</h2><p class="mono">${[p.code,p.storage,p.year].filter(Boolean).join(' / ')}</p>${pill(statusOf(p))}<p>${p.note}</p>${p.sale?`<a class="btn" href="${p.sale}" target="_blank" rel="noopener">View listing</a>`:''}`)}
+const sheet=$('#sheet');
+function open(h){$('#body').innerHTML=h;sheet.showModal();sheet.scrollTop=0}
+function close(){if(sheet.classList.contains('shut'))return;sheet.classList.add('shut');setTimeout(()=>{sheet.close();sheet.classList.remove('shut')},200)}
+sheet.addEventListener('cancel',e=>{e.preventDefault();close()});
+const kit=()=>`<h2>Media kit</h2><p>Smartphone hardware, camera testing, and Chinese-ROM devices.</p><h3>Favorite videos</h3><p class="clips">${[['Favorite video #1','/video/7697926987934993697','TikTok video',GRAD[0]],['Favorite post #2','/photo/7700173035898146081','TikTok photo post',GRAD[2]]].map(([t,u,s,g])=>`<a class="card clip" style="--g:${g}" href="${TT+u}" target="_blank" rel="noopener">${svg('TikTok')}<span><b>${t}</b><br>${s}</span></a>`).join('')}</p><p class="mute">${EMAIL}</p><button class="btn" data-copy>Copy Email</button>`;
+async function copy(b){
+ let ok=true;
+ try{await navigator.clipboard.writeText(EMAIL)}catch{const a=document.createElement('textarea');a.value=EMAIL;(sheet.open?sheet:document.body).append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ b.textContent=ok?'Copied!':EMAIL;
+}
+document.addEventListener('click',e=>{
+ if(e.target==sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)close()}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){history.replaceState(null,'','#'+d.tab);show(d.tab)}
+ if(d.phone){const p=phones[d.phone],n=brand(p);open(`${pic(p)}<h2>${p.title}</h2><span class="mono">${meta(p)}</span><span class="tag" style="--c:${BRANDS[n]||'#718096'}">${n}</span> ${tag(p.status)}<p>${p.note}</p>${p.sale?`<a class="btn" href="${p.sale}" target="_blank" rel="noopener">View listing</a>`:''}`)}
  if('kit' in d)open(kit());
- if('copy' in d){try{await navigator.clipboard.writeText(EMAIL);b.textContent='Copied!'}catch{b.textContent='Press and hold the address to copy'}}
- if(b.className=='x')$('#sheet').close();
+ if('copy' in d)copy(b);
+ if(b.className=='x')close();
  if(b.id=='theme')theme(document.documentElement.dataset.theme!='dark');
 });
-document.addEventListener('input',e=>{if(e.target.id=='q'){query=e.target.value.toLowerCase();cards()}});
-function theme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').setAttribute('aria-label',dark?'Use light mode':'Use dark mode');try{localStorage.setItem('flt-theme',dark?'dark':'light')}catch{}}
+document.addEventListener('input',e=>{if(e.target.id=='q'){query=e.target.value.toLowerCase().trim();$('#list').className='typing';list()}});
+function theme(d){document.documentElement.dataset.theme=d?'dark':'light';const b=$('#theme');b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'Use light mode':'Use dark mode');try{localStorage.setItem('flt-theme',d?'dark':'light')}catch{}}
 let saved;try{saved=localStorage.getItem('flt-theme')}catch{}
 theme(saved=='dark');
-$('#quick').innerHTML=`<a class="hero" href="${TT}">TikTok</a>`+['YouTube','Vinted','Discord','Email'].map(n=>`<a href="${LINKS.find(l=>l[0]==n)[2]}" aria-label="${n}">${svg(n)}</a>`).join('');
+/* Polar Glacier engraving: flowing ridges, each with a highlight edge */
+let w='';
+for(let i=0;i<64;i++){const x=i*14-260;w+=`M${x} 1300C${x} 990 ${x+150} 780 ${x+600} ${600+i}`}
+for(let i=0;i<38;i++){const y=i*9;w+=`M-20 ${420+y}C190 ${350+y} 300 ${330+y*.7} 390 ${200+y}S520 ${y-60} 640 ${y-90}`}
+for(let i=0;i<22;i++){const k=i*11;w+=`M-10 ${120+k}Q${230-k} ${230+k/2} -10 ${430+k}M-10 ${k*6}Q190 ${90+k*7} ${340+k*8} -10`}
+$('#waves').innerHTML=`<path d="${w}" style="stroke:var(--hi)" transform="translate(1.5 1)"/><path d="${w}" style="stroke:var(--wave)" opacity=".3"/>`;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let f;addEventListener('scroll',()=>{f=f||requestAnimationFrame(()=>{$('#waves').style.transform=`translateY(${-Math.min(scrollY*.04,36)}px)`;f=0})},{passive:true})}
+$('#quick').innerHTML=['TikTok','YouTube','Vinted','Discord','Email'].map((n,i)=>{const l=LINKS.find(x=>x[0]==n);return `<a style="--c:${l[3]}" href="${l[2]}"${ext(l[2])} aria-label="${n}">${svg(n)}${i?'':n}</a>`}).join('');
 $('#yr').textContent=new Date().getFullYear();
 show(location.hash.slice(1));
-// Your phone list. Edit it here.
-phones=[
-{"title": "OPPO Find X9 Ultra", "code": "PMA120", "storage": "12+512 GB", "year": "2026", "status": "daily", "note": "My main phone. 6.82\" 144 Hz AMOLED, Snapdragon 8 Elite Gen 5, Hasselblad cameras, 7,050 mAh.", "image": "", "sale": ""},
-{"title": "iPhone 16", "code": "", "storage": "", "year": "", "status": "active", "note": "Borrowed. My B-cam.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S21 FE", "code": "", "storage": "", "year": "", "status": "active", "note": "My secondary phone.", "image": "", "sale": ""},
-{"title": "OnePlus Open", "code": "", "storage": "", "year": "2023", "status": "classic", "note": "Probably my favorite phone I ever used. I want to buy it again.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy A52s 5G", "code": "", "storage": "", "year": "2021", "status": "classic", "note": "This one is my goat. It has a broken screen though.", "image": "", "sale": ""},
-{"title": "LG Wing", "code": "", "storage": "", "year": "2020", "status": "classic", "note": "Very cool phone, but it feels like they only focused on the swivel mechanism.", "image": "", "sale": ""},
-{"title": "LG G5", "code": "", "storage": "", "year": "2016", "status": "classic", "note": "Another LG banger, but the battery is the worst I ever experienced. Broken.", "image": "", "sale": ""},
-{"title": "vivo X5Max+", "code": "", "storage": "", "year": "2015", "status": "classic", "note": "Still have it. It's very thin and comfy to hold.", "image": "", "sale": ""},
-{"title": "Nothing Phone (1)", "code": "", "storage": "", "year": "2022", "status": "classic", "note": "I loved the Glyph lights, but that was the only good thing about that phone.", "image": "", "sale": ""},
-{"title": "Huawei Mate 60 Pro", "code": "", "storage": "", "year": "2023", "status": "classic", "note": "HarmonyOS was amazing, and kinda the only good part of this phone.", "image": "", "sale": ""},
-{"title": "OnePlus 15", "code": "", "storage": "", "year": "2025", "status": "archive", "note": "I loved this phone so much. I'd still main it if I hadn't bought the Find X9 Ultra.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S24 Ultra", "code": "", "storage": "", "year": "2024", "status": "archive", "note": "My main from June, kept for 11 months. I didn't really like it.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S24", "code": "", "storage": "", "year": "2024", "status": "archive", "note": "My secondary in winter 2025. Quite comfy to hold, but I traded it.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy A55", "code": "", "storage": "", "year": "2024", "status": "archive", "note": "My main from Dec 31 until June. I hated this phone.", "image": "", "sale": ""},
-{"title": "OPPO Find X6", "code": "", "storage": "", "year": "2023", "status": "archive", "note": "I didn't really like this phone, but it's still a cool one.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S21 Ultra", "code": "", "storage": "", "year": "2021", "status": "archive", "note": "Sat in my collection for a while, then I sold it because it felt mid.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S21+", "code": "", "storage": "", "year": "2021", "status": "archive", "note": "Bought with a broken back and sold it for a €40 profit.", "image": "", "sale": ""},
-{"title": "iPhone 12 Pro", "code": "", "storage": "", "year": "2020", "status": "archive", "note": "Got it for €50. Loved it on iOS 18, then sold it later.", "image": "", "sale": ""},
-{"title": "iPhone 11 Pro", "code": "", "storage": "", "year": "2019", "status": "archive", "note": "It felt so mid on iOS 26. I sold it the same day I got it.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S10+", "code": "", "storage": "", "year": "2019", "status": "archive", "note": "I have two, both broken. I'll repair them soon.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S8", "code": "", "storage": "", "year": "2017", "status": "archive", "note": "I had two. Sold one, and the other is completely broken in my collection.", "image": "", "sale": ""},
-{"title": "iPhone 7 Plus", "code": "", "storage": "", "year": "2016", "status": "archive", "note": "The red one is so pretty. I still have it.", "image": "", "sale": ""},
-{"title": "iPhone 7", "code": "", "storage": "", "year": "2016", "status": "archive", "note": "It's iCloud locked, so I can't download anything. Still cool, I guess.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S6 edge+", "code": "", "storage": "", "year": "2015", "status": "archive", "note": "My dad's old main. I sold it recently.", "image": "", "sale": ""},
-{"title": "Samsung Galaxy S6", "code": "", "storage": "", "year": "2015", "status": "archive", "note": "I had two. Sold one and kept a broken one.", "image": "", "sale": ""}
-];
-show(tab);
 </script>
 </body>
 </html>
