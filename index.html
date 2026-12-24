@@ -8,6 +8,7 @@
 <link rel="icon" href="profile.png">
 <link rel="apple-touch-icon" href="profile.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono&display=swap">
+<script>try{var d=document.documentElement;d.dataset.theme=localStorage.getItem("flt-mode")||"dark";if(localStorage.getItem("flt-lite")=="1")d.dataset.lite=1}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 :root{--bg:#f3f7fa;--card:rgba(255,255,255,.76);--solid:#fbfdfe;--ink:#17222d;--mute:#566775;--line:rgba(96,130,155,.24);--wave:#8fa9bd;--hi:#fff;--orange:#ff7a1a;--shadow:0 1px 2px #1e3c5510,0 8px 24px #1e3c5512;--r-xl:28px;--r-lg:20px;--r-md:14px;--r-pill:999px;--ease:cubic-bezier(.25,1.25,.4,1);color-scheme:light}
 :root[data-theme=dark]{--bg:#12161a;--card:rgba(31,37,43,.78);--solid:#1c2228;--ink:#edf3f7;--mute:#9dadbb;--line:rgba(170,200,220,.16);--wave:#71889a;--hi:#000;--shadow:0 8px 24px #0006;color-scheme:dark}
@@ -98,26 +99,61 @@ header>img{width:84px;height:84px}h1{font-size:32px}.quick{width:380px}
 dialog{margin:auto;max-width:540px;border-radius:var(--r-xl)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+/* monochrome theme, orange only as a highlight */
+:root{--bg:#f6f6f5;--card:rgba(255,255,255,.55);--solid:#fcfcfb;--ink:#141517;--mute:#5c5f64;--line:rgba(20,22,25,.13)}
+:root[data-theme=dark]{--bg:#0d0e10;--card:rgba(34,36,40,.55);--solid:#181a1d;--ink:#f2f1ee;--mute:#a3a5a9;--line:rgba(255,255,255,.13)}
+.bg{background:url(polar-glacier.jpg) center/cover}
+:root[data-theme=dark] .bg{filter:invert(1) contrast(1.25) brightness(.85);opacity:.55}
+.sheen{background:linear-gradient(115deg,transparent 35%,rgba(160,165,175,.09) 50%,transparent 65%)}
+.card,nav,.quick a,.tools button,input{-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),var(--shadow)}
+dialog{background:color-mix(in srgb,var(--solid) 82%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.quick a{color:var(--ink)}.quick a:first-child,.btn{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+header>img{box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.me img{box-shadow:0 0 0 1px var(--line),var(--shadow)}.about{border-top:1px solid var(--line)}li::marker{color:var(--mute)}
+nav i{background:var(--ink)}nav [aria-selected=true]{color:var(--bg)}
+nav [aria-selected=true]:after{content:"";position:absolute;left:calc(50% - 2px);bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--orange)}
+a.row .badge{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}a.row:hover .badge{color:var(--c)}a.row .go{color:var(--mute)}
+button.kit{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:24px 20px;margin-block:6px;border-radius:var(--r-xl);background:linear-gradient(135deg,#2a2c30,#0c0d0f);color:#fff;border-color:#ffffff30}
+.kit b{font-size:24px}.kit small{color:#c9cbcf}.kit .badge{width:54px;height:54px;background:#ffffff14;color:var(--orange)}
+.card.pc{background:var(--pb);color:var(--pf);--mute:color-mix(in srgb,var(--pf) 76%,transparent);border-color:color-mix(in srgb,var(--pf) 22%,transparent)}
+.pc .tag{color:inherit;background:transparent}.pc .mono,.pc small{color:var(--mute)}
+.tools{display:flex;gap:8px;align-items:center;width:100%}.tools span{flex:1;font-size:13px;color:var(--mute)}
+.tools button,#theme{height:38px;width:auto;min-width:38px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--ink)}
+#theme{font-size:18px}#lite[aria-pressed=true]{border-color:var(--orange)}
+.jump{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.jump button{flex:none;padding:7px 14px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);font-size:13px}
+.bsec{scroll-margin-top:72px}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
+#up.show{opacity:1;pointer-events:auto}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));translate:-50% 0;padding:10px 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;width:max-content;max-width:90vw;z-index:6}
+#toast.show{opacity:1}
+::view-transition-new(root){animation:reveal .55s ease-in-out}::view-transition-old(root){animation:none}
+@keyframes reveal{from{clip-path:circle(0 at 92% 40px)}to{clip-path:circle(150% at 92% 40px)}}
+:root[data-lite] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;box-shadow:none!important}
+:root[data-lite] .sheen{display:none}:root[data-lite] .card,:root[data-lite] nav{--card:var(--solid)}
+@media(min-width:720px){.cols.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<svg class="bg" id="waves" viewBox="0 0 600 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="bg" id="waves" aria-hidden="true"></div>
 <div class="sheen"></div>
 <header>
+ <div class="tools"><span id="hi"></span><button id="lite">Lite</button><button id="share" aria-label="Share this page">↗</button><button id="theme"></button></div>
  <img src="profile.png" alt="FarlandsTech profile picture">
  <div class="who"><h1>FarlandsTech</h1><p>Smartphones, tech and photography.</p></div>
- <button id="theme"></button>
  <div class="quick" id="quick"></div>
 </header>
 <nav role="tablist"><i id="ind"></i></nav>
 <main><div class="view" id="view"></div></main>
-<footer>© <span id="yr"></span> FarlandsTech<br><a href="https://www.tiktok.com/@solarized.io" target="_blank" rel="noopener">Inspired by solarized.io :)</a></footer>
+<button id="up" aria-label="Back to top">↑</button><div id="toast" role="status"></div>
+<footer>Built around my white Find X9 Ultra.<br>© <span id="yr"></span> FarlandsTech<br><a href="https://www.tiktok.com/@solarized.io" target="_blank" rel="noopener">Inspired by solarized.io :)</a></footer>
 <dialog id="sheet"><button class="x" aria-label="Close">✕</button><div id="body"></div></dialog>
 <script>
 /* ===== EDIT YOUR PHONES HERE =====
    status: "daily", "active" or "". image: file name such as "oneplus-open.jpg". sale: your listing link. */
 const phones = [
- {"title": "OPPO Find X9 Ultra", "code": "PMA120", "storage": "12+512 GB", "year": "2026", "status": "daily", "note": "My main phone. 6.82\" 144 Hz AMOLED, Snapdragon 8 Elite Gen 5, Hasselblad cameras, 7,050 mAh.", "image": "", "sale": ""},
+ {"title": "OPPO Find X9 Ultra", "code": "PMA120", "storage": "16 GB + 1 TB · Satellite", "year": "2026", "status": "daily", "note": "My main phone. 6.82\" 144 Hz AMOLED, Snapdragon 8 Elite Gen 5, Hasselblad cameras, 7,050 mAh.", "image": "", "sale": ""},
  {"title": "iPhone 16", "code": "", "storage": "", "year": "2024", "status": "active", "note": "Borrowed. My B-cam.", "image": "", "sale": ""},
  {"title": "Samsung Galaxy S21 FE", "code": "", "storage": "", "year": "2022", "status": "active", "note": "My secondary phone.", "image": "", "sale": ""},
  {"title": "OnePlus Open", "code": "", "storage": "", "year": "2023", "status": "", "note": "Probably my favorite phone I ever used. I want to buy it again.", "image": "", "sale": ""},
@@ -158,7 +194,11 @@ const LABEL={daily:'Daily Driver',active:'Active'};
 const tag=s=>LABEL[s]?`<span class="tag ${s}">${LABEL[s]}</span>`:'';
 const meta=p=>[p.code,p.storage,p.year].filter(Boolean).join(' / ');
 const pic=p=>p.image?`<img src="${p.image}" alt="${p.title}" loading="lazy">`:'';
-const phone=(p,cls,c)=>`<button class="card phone ${cls}" ${c?`style="--c:${c}"`:''} data-phone="${phones.indexOf(p)}">${pic(p)}<b>${p.title}</b><span class="mono">${meta(p)}</span>${tag(p.status)}</button>`;
+/* Card colours that match the real phones: [background, text] */
+const PHONE_COLORS={"OPPO Find X9 Ultra":['linear-gradient(135deg,#fff,#e6e9ec)','#16181b'],"iPhone 16":['linear-gradient(135deg,#2a2b2e,#050506)','#f5f5f6'],"Samsung Galaxy S21 FE":['linear-gradient(135deg,#b51268,#7d0b55)','#fff']};
+const HOF_COLORS={"OnePlus Open":['linear-gradient(135deg,#092520,#1d5a4b 65%,#4d8a76)','#f1f8f5'],"OnePlus 15":['linear-gradient(135deg,#a68f70,#d8c6a6 55%,#eee2ca)','#241c11']};
+const paint=(m,t)=>m[t]?`--pb:${m[t][0]};--pf:${m[t][1]};`:'';
+const phone=(p,cls,c)=>`<button class="card phone ${cls} ${PHONE_COLORS[p.title]?'pc':''}" style="${c?`--c:${c};`:''}${paint(PHONE_COLORS,p.title)}" data-phone="${phones.indexOf(p)}">${pic(p)}<b>${p.title}</b><span class="mono">${meta(p)}</span>${tag(p.status)}</button>`;
 const GRAD=['linear-gradient(135deg,#8a0f24,#e0344a 60%,#ff8a3d)','linear-gradient(135deg,#0b2a3c,#17677f 60%,#58b9b4)','linear-gradient(135deg,#2c1a55,#6542b8 60%,#c06fc4)'];
 let query='';
 function list(){
@@ -166,23 +206,24 @@ function list(){
  const top=phones.filter(p=>p.status&&hit(p)).sort((a,b)=>(b.status=='daily')-(a.status=='daily'));
  const fame=HALL_OF_FAME.map((t,i)=>[phones.find(p=>p.title==t),i]).filter(([p])=>p&&hit(p));
  const names=[...new Set([...Object.keys(BRANDS),...phones.map(brand)])];
- const all=names.map(n=>{const l=phones.filter(p=>brand(p)==n&&hit(p)).sort((a,b)=>b.year-a.year);return l.length?`<div style="--c:${BRANDS[n]||'#718096'}"><h3 class="bh ${n}">${n} <small>${l.length}</small></h3><div class="grid">${l.map(p=>phone(p,'brand',BRANDS[n])).join('')}</div></div>`:''}).join('');
+ const jump=names.filter(n=>phones.some(p=>brand(p)==n&&hit(p)));
+ const all=names.map(n=>{const l=phones.filter(p=>brand(p)==n&&hit(p)).sort((a,b)=>b.year-a.year);return l.length?`<div id="b-${n}" class="bsec" style="--c:${BRANDS[n]||'#718096'}"><h3 class="bh ${n}">${n} <small>${l.length}</small></h3><div class="grid">${l.map(p=>phone(p,'brand',BRANDS[n])).join('')}</div></div>`:''}).join('');
  $('#list').innerHTML=(top.length?`<h2>Daily Driver &amp; Active</h2><div class="grid top">${top.map(p=>phone(p,p.status)).join('')}</div>`:'')
- +(fame.length?`<h2>Hall of Fame</h2><div class="fame">${fame.map(([p,i])=>`<button class="card hof" style="--g:${GRAD[i%3]}" data-phone="${phones.indexOf(p)}"><strong>${i+1}</strong><b>${p.title}</b><span class="mono">${meta(p)}</span><small>${p.note}</small></button>`).join('')}</div>`:'')
- +(all?`<h2>All phones by brand</h2>${all}`:'<p class="mute">No phones match. Try another name or brand.</p>');
+ +(fame.length?`<h2>Hall of Fame</h2><div class="fame">${fame.map(([p,i])=>`<button class="card hof ${HOF_COLORS[p.title]?'pc':''}" style="--g:${GRAD[i%3]};${paint(HOF_COLORS,p.title)}" data-phone="${phones.indexOf(p)}"><strong>${i+1}</strong><b>${p.title}</b><span class="mono">${meta(p)}</span><small>${p.note}</small></button>`).join('')}</div>`:'')
+ +(all?`<h2>All phones by brand</h2><div class="jump">${jump.map(n=>`<button data-jump="${n}">${n}</button>`).join('')}</div>${all}`:'<p class="mute">No phones match. Try another name or brand.</p>');
 }
 const info=(t,s,c,i)=>`<div class="card" style="--c:${c};--n:${i};border-top:3px solid ${c}"><h3>${t}</h3><small>${s}</small></div>`;
 const TABS={
- Links:()=>`<div class="cols">${LINKS.map(row).join('')}<button class="card row" style="--c:#9c63ff;--n:6" data-kit><span class="badge">${svg('Kit')}</span><span class="grow"><b>Media kit</b><small>For brands and creators</small></span><span class="go">›</span></button></div>`,
+ Links:()=>`<div class="cols links">${LINKS.slice(0,3).map(row).join('')}<button class="card kit" style="--n:3" data-kit><span class="badge">${svg('Kit')}</span><span class="grow"><small>For brands and creators</small><b>Media kit</b><small>Who I am, sample posts and my email</small></span><span class="go">→</span></button>${LINKS.slice(3).map((l,i)=>row(l,i+4)).join('')}</div>`,
  Phones:()=>`<input id="q" type="search" placeholder="Search phones or brands" aria-label="Search phones" value="${query.replace(/"/g,'&quot;')}"><div id="list"></div>`,
  Work:()=>`<div class="work">
  <aside class="card me"><img src="profile.png" alt="FarlandsTech"><h2 style="margin:0">FarlandsTech</h2><small>Smartphones, tech and photography</small><div class="chips"><span class="tag">Open for collabs</span><span class="tag">Find X9 Ultra</span><span class="tag">TikTok first</span></div></aside>
  <div style="--n:2">
  <section class="card about"><h3>About me</h3><p><b>Hey, I'm the person behind FarlandsTech.</b></p><p>I've always been interested in technology, especially smartphones and everything that makes them interesting. I enjoy exploring new devices, I am exploring PCs now, comparing cameras, testing different features and experimenting with things you wouldn't normally see in everyday use.</p><p>I started FarlandsTech to share that interest through content, whether it's showcasing a phone, sharing my opinion or making fun content.</p><p>Outside of making content, I'm also into photography, which pairs well with my Find X9 Ultra.</p><p>Thanks for stopping by!</p></section>
- <h2>What I do</h2><div class="cols">${info('Content','Phone showcases, opinions and fun experiments. Short-form first, mainly on TikTok.','#14a875',1)}${info('Phones and photography',"Smartphones are the main thing, PCs are next. Photography fits right in, especially with the Find X9 Ultra.",'#3d7cff',2)}${info('How I review',"I use the device, compare it with others and push its features, including the odd ones you don't see every day.",'#9c63ff',3)}${info('Where to find me',"TikTok is my main platform. I'm also on X, there's a Discord server (Farcord) and YouTube is planned for later.",'#ff2d6f',4)}</div>
+ <h2>What I do</h2><div class="cols">${info('Content','Phone showcases, opinions and fun experiments. Short-form first, mainly on TikTok.','var(--mute)',1)}${info('Phones and photography',"Smartphones are the main thing, PCs are next. Photography fits right in, especially with the Find X9 Ultra.",'var(--mute)',2)}${info('How I review',"I use the device, compare it with others and push its features, including the odd ones you don't see every day.",'var(--mute)',3)}${info('Where to find me',"TikTok is my main platform. I'm also on X, there's a Discord server (Farcord) and YouTube is planned for later.",'var(--mute)',4)}</div>
  <h2>Work with me</h2><section class="card"><p>Interested in working together on smartphone, technology or photography content? Send me an email and let's talk. I want to work with:</p><ul><li>Brands that make or sell phone accessories (cases, powerbanks, etc.)</li><li>Phone manufacturers (to review phones)</li><li>Brands that make or sell peripherals (keyboards, mice, etc.)</li><li>Audio companies</li><li>PC companies</li><li>Display companies (monitors for example)</li><li>Something that correlates to my content</li></ul><button class="btn" data-copy>Copy Email</button></section>
  <h2>Find me</h2><div class="cols">${LINKS.slice(0,5).map(row).join('')}</div></div></div>`,
- Setup:()=>`<div class="cols">${[['Camera','Canon EOS M50 Mark II, plus lighting','#ff7a1a'],['Desk','Lenovo ThinkPad T490 and monitor','#e32b20'],['Audio','Galaxy Buds 3 Pro','#2457d6'],['Editing','Photopea','#14a875'],['Tinkering','Android modding and emulation','#9c63ff']].map((a,i)=>info(...a,i)).join('')}</div>`
+ Setup:()=>`<div class="cols">${[['Camera','Canon EOS M50 Mark II, plus lighting','var(--mute)'],['Desk','Lenovo ThinkPad T490 and monitor','var(--mute)'],['Audio','Galaxy Buds 3 Pro, OPPO Enco Buds 3 Pro and Xiaomi Sound Pocket','var(--mute)'],['Editing','Picsart and CapCut','var(--mute)']].map((a,i)=>info(...a,i)).join('')}</div>`
 };
 const names=Object.keys(TABS),nav=$('nav');
 nav.insertAdjacentHTML('beforeend',names.map(n=>`<button role="tab" data-tab="${n}">${n}</button>`).join(''));
@@ -196,7 +237,7 @@ const sheet=$('#sheet');
 function open(h){$('#body').innerHTML=h;sheet.showModal();sheet.scrollTop=0}
 function close(){if(sheet.classList.contains('shut'))return;sheet.classList.add('shut');setTimeout(()=>{sheet.close();sheet.classList.remove('shut')},200)}
 sheet.addEventListener('cancel',e=>{e.preventDefault();close()});
-const kit=()=>`<h2>Media kit</h2><p>Smartphone hardware, camera testing, and Chinese-ROM devices.</p><h3>Favorite videos</h3><p class="clips">${[['Favorite video #1','/video/7697926987934993697','TikTok video',GRAD[0]],['Favorite post #2','/photo/7700173035898146081','TikTok photo post',GRAD[2]]].map(([t,u,s,g])=>`<a class="card clip" style="--g:${g}" href="${TT+u}" target="_blank" rel="noopener">${svg('TikTok')}<span><b>${t}</b><br>${s}</span></a>`).join('')}</p><p class="mute">${EMAIL}</p><button class="btn" data-copy>Copy Email</button>`;
+const kit=()=>`<h2>Media kit</h2><p>Smartphone hardware, camera testing, and Chinese-ROM devices.</p><h3>Sample posts</h3><p class="clips">${[['Sample video #1','/video/7697926987934993697','TikTok video',GRAD[0]],['Sample post #2','/photo/7700173035898146081','TikTok photo post',GRAD[2]]].map(([t,u,s,g])=>`<a class="card clip" style="--g:${g}" href="${TT+u}" target="_blank" rel="noopener">${svg('TikTok')}<span><b>${t}</b><br>${s}</span></a>`).join('')}</p><p class="mute">${EMAIL}</p><button class="btn" data-copy>Copy Email</button>`;
 async function copy(b){
  let ok=true;
  try{await navigator.clipboard.writeText(EMAIL)}catch{const a=document.createElement('textarea');a.value=EMAIL;(sheet.open?sheet:document.body).append(a);a.select();ok=document.execCommand('copy');a.remove()}
@@ -210,19 +251,26 @@ document.addEventListener('click',e=>{
  if('kit' in d)open(kit());
  if('copy' in d)copy(b);
  if(b.className=='x')close();
- if(b.id=='theme')theme(document.documentElement.dataset.theme!='dark');
+ if(b.id=='theme')swap();
+ if(b.id=='lite'){setLite(!lite());toast(lite()?'Lite mode on: fewer effects':'Lite mode off')}
+ if(b.id=='share')share();
+ if(b.id=='up')scrollTo({top:0,behavior:lite()?'auto':'smooth'});
+ if(d.jump)document.getElementById('b-'+d.jump).scrollIntoView({behavior:lite()?'auto':'smooth'});
 });
 document.addEventListener('input',e=>{if(e.target.id=='q'){query=e.target.value.toLowerCase().trim();$('#list').className='typing';list()}});
-function theme(d){document.documentElement.dataset.theme=d?'dark':'light';const b=$('#theme');b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'Use light mode':'Use dark mode');try{localStorage.setItem('flt-theme',d?'dark':'light')}catch{}}
-let saved;try{saved=localStorage.getItem('flt-theme')}catch{}
-theme(saved=='dark');
-/* Polar Glacier engraving: flowing ridges, each with a highlight edge */
-let w='';
-for(let i=0;i<64;i++){const x=i*14-260;w+=`M${x} 1300C${x} 990 ${x+150} 780 ${x+600} ${600+i}`}
-for(let i=0;i<38;i++){const y=i*9;w+=`M-20 ${420+y}C190 ${350+y} 300 ${330+y*.7} 390 ${200+y}S520 ${y-60} 640 ${y-90}`}
-for(let i=0;i<22;i++){const k=i*11;w+=`M-10 ${120+k}Q${230-k} ${230+k/2} -10 ${430+k}M-10 ${k*6}Q190 ${90+k*7} ${340+k*8} -10`}
-$('#waves').innerHTML=`<path d="${w}" style="stroke:var(--hi)" transform="translate(1.5 1)"/><path d="${w}" style="stroke:var(--wave)" opacity=".3"/>`;
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let f;addEventListener('scroll',()=>{f=f||requestAnimationFrame(()=>{$('#waves').style.transform=`translateY(${-Math.min(scrollY*.04,36)}px)`;f=0})},{passive:true})}
+function theme(d){document.documentElement.dataset.theme=d?'dark':'light';const b=$('#theme');b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'Use light mode':'Use dark mode');try{localStorage.setItem('flt-mode',d?'dark':'light')}catch{}}
+const lite=()=>!!document.documentElement.dataset.lite;
+function setLite(on){const r=document.documentElement;if(on)r.dataset.lite=1;else delete r.dataset.lite;$('#lite').setAttribute('aria-pressed',on);$('#lite').textContent=on?'Lite on':'Lite';$('#waves').style.transform='';try{localStorage.setItem('flt-lite',on?'1':'0')}catch{}}
+function swap(){const d=document.documentElement.dataset.theme!='dark';if(!lite()&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(()=>theme(d));else theme(d)}
+let timer;function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(timer);timer=setTimeout(()=>t.className='',2200)}
+async function share(){const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'FarlandsTech',url});else{await navigator.clipboard.writeText(url);toast('Link copied')}}catch(e){if(e.name!='AbortError')toast('Copy the link from your address bar')}}
+let l0;try{l0=localStorage.getItem('flt-lite')=='1'}catch{}
+setLite(!!l0);
+const hr=new Date().getHours();$('#hi').textContent=(hr<5?'Up late?':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' 👋';
+addEventListener('scroll',()=>$('#up').className=scrollY>500?'show':'',{passive:true});
+let saved;try{saved=localStorage.getItem('flt-mode')}catch{}
+theme(saved!='light');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let f;addEventListener('scroll',()=>{if(!lite())f=f||requestAnimationFrame(()=>{$('#waves').style.transform=`translateY(${-Math.min(scrollY*.04,36)}px)`;f=0})},{passive:true})}
 $('#quick').innerHTML=['TikTok','YouTube','Vinted','Discord','Email'].map((n,i)=>{const l=LINKS.find(x=>x[0]==n);return `<a style="--c:${l[3]}" href="${l[2]}"${ext(l[2])} aria-label="${n}">${svg(n)}${i?'':n}</a>`}).join('');
 $('#yr').textContent=new Date().getFullYear();
 show(location.hash.slice(1));
